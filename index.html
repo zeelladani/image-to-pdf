@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter</title>
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Sortable.js for drag and drop reordering -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image to PDF Converter</h1>
+            <div class="theme-toggle">
+                <button id="theme-toggle-btn" class="theme-icon-btn">
+                    <span class="material-icons light-icon">light_mode</span>
+                    <span class="material-icons dark-icon">dark_mode</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="upload-container" id="drop-area">
+                <div class="upload-icon">
+                    <span class="material-icons">cloud_upload</span>
+                </div>
+                <p>Drag & drop images here or</p>
+                <label for="file-input" class="upload-btn">Choose Files</label>
+                <input type="file" id="file-input" accept="image/*" multiple hidden>
+                <p class="upload-info">Supported formats: JPG, JPEG, PNG, WEBP</p>
+            </div>
+
+            <div class="images-container" id="images-list">
+                <!-- Images will be added here dynamically -->
+                <div class="no-images-message">No images added yet</div>
+            </div>
+
+            <div class="actions-container" id="actions-container">
+                <button id="generate-pdf-btn" class="action-btn primary-btn">
+                    <span class="material-icons">picture_as_pdf</span>
+                    Generate PDF
+                </button>
+                <button id="reset-btn" class="action-btn secondary-btn">
+                    <span class="material-icons">restart_alt</span>
+                    Reset
+                </button>
+            </div>
+
+            <div class="pdf-preview" id="pdf-preview">
+                <div class="pdf-info">
+                    <h3>PDF Ready!</h3>
+                    <div class="pdf-name-input-container">
+                        <label for="custom-pdf-name">Filename:</label>
+                        <input type="text" id="custom-pdf-name" placeholder="Enter custom filename">
+                        <span class="pdf-extension">.pdf</span>
+                    </div>
+                    <p>Size: <span id="pdf-size"></span></p>
+                </div>
+                <div class="pdf-actions">
+                    <button id="view-pdf-btn" class="action-btn primary-btn">
+                        <span class="material-icons">visibility</span>
+                        View PDF
+                    </button>
+                    <button id="download-pdf-btn" class="action-btn primary-btn">
+                        <span class="material-icons">download</span>
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer></footer>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
